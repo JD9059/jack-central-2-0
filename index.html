@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071329">
+  <title>JACK CENTRAL 2.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">JC</div>
+      <p class="eyebrow">WELCOME TO</p>
+      <h1>JACK CENTRAL <span>2.0</span></h1>
+      <p class="muted">Your personal digital headquarters.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Log in</button>
+        <button class="auth-tab" data-auth-tab="signup">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Your password" required>
+        <button class="primary-btn full-btn" type="submit">Log in</button>
+        <button class="text-btn" id="forgotPassword" type="button">Forgot password?</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <label for="signupName">Display name</label>
+        <input id="signupName" type="text" maxlength="40" placeholder="Your name" required>
+        <label for="signupEmail">Email address</label>
+        <input id="signupEmail" type="email" placeholder="you@example.com" required>
+        <label for="signupPassword">Create password</label>
+        <input id="signupPassword" type="password" minlength="6" placeholder="At least 6 characters" required>
+        <button class="primary-btn full-btn" type="submit">Create account</button>
+      </form>
+
+      <p id="authMessage" class="status-message" aria-live="polite"></p>
+      <p class="auth-footnote">Your account is protected by Firebase Authentication.</p>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small-mark">JC</div>
+        <div>
+          <strong>JACK CENTRAL</strong>
+          <span>VERSION 2.0</span>
+        </div>
+      </div>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="dashboard"><span>01</span> Dashboard</button>
+        <button class="nav-link" data-page="weather"><span>02</span> Weather Central</button>
+        <button class="nav-link" data-page="ai"><span>03</span> AI Central</button>
+        <button class="nav-link" data-page="music"><span>04</span> Music Central</button>
+        <button class="nav-link" data-page="social"><span>05</span> Social Central</button>
+        <button class="nav-link" data-page="shop"><span>06</span> Shop Central</button>
+        <button class="nav-link" data-page="food"><span>07</span> Food Central</button>
+        <button class="nav-link" data-page="health"><span>08</span> Health Central</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="settings"><span>09</span> Settings</button>
+        <button id="logoutButton" class="logout-btn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR DIGITAL HEADQUARTERS</p>
+          <h2 id="pageHeading">Dashboard</h2>
+        </div>
+        <div class="topbar-user">
+          <div class="online-dot"></div>
+          <span id="userDisplayName">Account</span>
+        </div>
+      </header>
+
+      <div id="appMessage" class="app-message" aria-live="polite"></div>
+
+      <section id="page-dashboard" class="page active-page">
+        <div class="welcome-panel">
+          <div>
+            <p class="eyebrow">YOUR SPACE. YOUR TOOLS.</p>
+            <h1>Welcome to <span>Jack Central.</span></h1>
+            <p>Your all-in-one place for everyday tools and projects.</p>
+          </div>
+          <div class="welcome-orbit">JC</div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h3>Central apps</h3>
+          </div>
+        </div>
+
+        <div class="app-grid">
+          <button class="app-card" data-page="weather">
+            <span class="app-number">01</span><strong>Weather Central</strong>
+            <span>Live weather and forecasts</span>
+          </button>
+          <button class="app-card" data-page="ai">
+            <span class="app-number">02</span><strong>AI Central</strong>
+            <span>Writing and idea tools</span>
+          </button>
+          <button class="app-card" data-page="music">
+            <span class="app-number">03</span><strong>Music Central</strong>
+            <span>Your music workspace</span>
+          </button>
+          <button class="app-card" data-page="social">
+            <span class="app-number">04</span><strong>Social Central</strong>
+            <span>A place for posts and ideas</span>
+          </button>
+          <button class="app-card" data-page="shop">
+            <span class="app-number">05</span><strong>Shop Central</strong>
+            <span>Shopping workspace</span>
+          </button>
+          <button class="app-card" data-page="food">
+            <span class="app-number">06</span><strong>Food Central</strong>
+            <span>Food and restaurant planning</span>
+          </button>
+          <button class="app-card" data-page="health">
+            <span class="app-number">07</span><strong>Health Central</strong>
+            <span>Everyday wellness information</span>
+          </button>
+          <button class="app-card" data-page="settings">
+            <span class="app-number">08</span><strong>Settings</strong>
+            <span>Your account and preferences</span>
+          </button>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="panel">
+            <p class="eyebrow">QUICK ACCESS</p>
+            <h3>Music creation</h3>
+            <p>Open Suno to create and explore music.</p>
+            <a class="primary-btn link-button" href="https://suno.com/" target="_blank" rel="noopener noreferrer">Open Suno</a>
+          </div>
+          <div class="panel">
+            <p class="eyebrow">WEATHER</p>
+            <h3 id="dashboardWeather">Weather not loaded</h3>
+            <p id="dashboardWeatherDetail">Choose a location in Weather Central.</p>
+            <button class="secondary-btn" data-page="weather">Open Weather Central</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-weather" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">LIVE CONDITIONS</p>
+          <h1>Weather Central</h1>
+          <p>Look up a city and get current conditions and a seven-day forecast.</p>
+        </div>
+
+        <div class="panel">
+          <form id="weatherForm" class="weather-search">
+            <div class="field-grow">
+              <label for="weatherLocation">City, state, or country</label>
+              <input id="weatherLocation" type="text" placeholder="Example: St. John, Indiana" required>
+            </div>
+            <div>
+              <label for="weatherUnit">Temperature</label>
+              <select id="weatherUnit">
+                <option value="fahrenheit">Fahrenheit (°F)</option>
+                <option value="celsius">Celsius (°C)</option>
+              </select>
+            </div>
+            <button class="primary-btn" type="submit">Get weather</button>
+          </form>
+          <p id="weatherStatus" class="muted" aria-live="polite"></p>
+        </div>
+
+        <div id="weatherResults" class="hidden">
+          <div class="weather-main panel">
+            <div>
+              <p class="eyebrow" id="weatherPlace">LOCATION</p>
+              <h2 id="weatherCondition">--</h2>
+              <p class="muted" id="weatherUpdated">Waiting for weather data</p>
+            </div>
+            <div class="temperature" id="weatherTemperature">--°</div>
+          </div>
+
+          <div class="weather-stats">
+            <div class="stat-card"><span>Feels like</span><strong id="weatherFeels">--</strong></div>
+            <div class="stat-card"><span>Humidity</span><strong id="weatherHumidity">--</strong></div>
+            <div class="stat-card"><span>Wind</span><strong id="weatherWind">--</strong></div>
+            <div class="stat-card"><span>UV index</span><strong id="weatherUv">--</strong></div>
+            <div class="stat-card"><span>Today's high</span><strong id="weatherHigh">--</strong></div>
+            <div class="stat-card"><span>Today's low</span><strong id="weatherLow">--</strong></div>
+          </div>
+
+          <div class="panel forecast-panel">
+            <p class="eyebrow">UPCOMING DAYS</p>
+            <h3>Seven-day forecast</h3>
+            <div id="forecastList" class="forecast-list"></div>
+          </div>
+          <p class="data-source">Weather data provided by Open-Meteo.</p>
+        </div>
+      </section>
+
+      <section id="page-ai" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">IDEAS AND PRODUCTIVITY</p>
+          <h1>AI Central</h1>
+          <p>A workspace for organizing ideas and preparing prompts.</p>
+        </div>
+        <div class="panel">
+          <label for="aiPrompt">What would you like help planning?</label>
+          <textarea id="aiPrompt" rows="5" placeholder="Write an idea, question, or project prompt..."></textarea>
+          <div class="button-row">
+            <button class="primary-btn" id="copyPrompt" type="button">Copy prompt</button>
+            <button class="secondary-btn" id="clearPrompt" type="button">Clear</button>
+          </div>
+          <p class="muted">This is a prompt organizer. It does not generate AI answers until an AI service is connected.</p>
+        </div>
+      </section>
+
+      <section id="page-music" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">CREATE SOMETHING NEW</p>
+          <h1>Music Central</h1>
+          <p>Your starting point for music projects.</p>
+        </div>
+        <div class="feature-panel">
+          <p class="eyebrow">MUSIC CREATION</p>
+          <h2>Make your next track.</h2>
+          <p>Open Suno to create songs, explore sounds, and work on music ideas.</p>
+          <a class="primary-btn link-button" href="https://suno.com/" target="_blank" rel="noopener noreferrer">Launch Suno</a>
+        </div>
+        <div class="panel">
+          <h3>Song idea notebook</h3>
+          <textarea id="songNotes" rows="5" placeholder="Write song titles, lyrics ideas, genres, or project notes..."></textarea>
+          <button class="primary-btn" id="saveSongNotes" type="button">Save notes</button>
+          <p class="muted" id="songNotesStatus">Notes are saved in this browser.</p>
+        </div>
+      </section>
+
+      <section id="page-social" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">COMMUNITY WORKSPACE</p>
+          <h1>Social Central</h1>
+          <p>Write and save posts in your local workspace.</p>
+        </div>
+        <div class="panel">
+          <label for="socialPost">Create a post</label>
+          <textarea id="socialPost" rows="4" maxlength="500" placeholder="What's on your mind?"></textarea>
+          <button class="primary-btn" id="publishPost" type="button">Save post</button>
+          <p class="muted">Posts are stored in this browser only. They are not published publicly.</p>
+        </div>
+        <div id="socialFeed" class="social-feed"></div>
+      </section>
+
+      <section id="page-shop" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">SHOPPING WORKSPACE</p>
+          <h1>Shop Central</h1>
+          <p>Organize things you want to compare or buy.</p>
+        </div>
+        <div class="panel">
+          <form id="shoppingForm" class="stack-form">
+            <label for="shoppingItem">Item name</label>
+            <input id="shoppingItem" type="text" placeholder="What are you looking for?" required>
+            <label for="shoppingNotes">Notes or budget</label>
+            <input id="shoppingNotes" type="text" placeholder="Optional notes">
+            <button class="primary-btn" type="submit">Add to list</button>
+          </form>
+        </div>
+        <div id="shoppingList" class="saved-list"></div>
+        <p class="muted">This is a personal list, not an online store or checkout system.</p>
+      </section>
+
+      <section id="page-food" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">MEALS AND PLANNING</p>
+          <h1>Food Central</h1>
+          <p>Keep track of meal ideas and restaurants you want to try.</p>
+        </div>
+        <div class="panel">
+          <form id="foodForm" class="stack-form">
+            <label for="foodIdea">Meal or restaurant idea</label>
+            <input id="foodIdea" type="text" placeholder="Add a meal or restaurant" required>
+            <label for="foodDetails">Details</label>
+            <input id="foodDetails" type="text" placeholder="Optional details">
+            <button class="primary-btn" type="submit">Save idea</button>
+          </form>
+        </div>
+        <div id="foodList" class="saved-list"></div>
+        <p class="muted">This section organizes ideas. It does not place restaurant orders.</p>
+      </section>
+
+      <section id="page-health" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">EVERYDAY WELLNESS</p>
+          <h1>Health Central</h1>
+          <p>A place to organize general wellness notes and reminders.</p>
+        </div>
+        <div class="panel">
+          <label for="healthNotes">Personal wellness notes</label>
+          <textarea id="healthNotes" rows="5" placeholder="Write general reminders or questions to discuss with a trusted adult or healthcare professional..."></textarea>
+          <button class="primary-btn" id="saveHealthNotes" type="button">Save notes</button>
+          <p id="healthNotesStatus" class="muted">Notes are saved in this browser.</p>
+        </div>
+        <p class="muted">This is not a medical service and does not provide diagnosis or emergency care.</p>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="page-intro">
+          <p class="eyebrow">PERSONALIZE YOUR SPACE</p>
+          <h1>Settings</h1>
+          <p>Manage your display preferences and account.</p>
+        </div>
+        <div class="panel">
+          <h3>Account</h3>
+          <p id="settingsEmail" class="muted">Not signed in</p>
+          <button class="secondary-btn" id="settingsLogout" type="button">Log out</button>
+        </div>
+        <div class="panel">
+          <h3>Weather preferences</h3>
+          <p id="savedWeatherPreference" class="muted">No saved weather location yet.</p>
+          <button class="secondary-btn" id="clearWeatherPreference" type="button">Clear saved weather location</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        JACK CENTRAL 2.0 <span>•</span> YOUR DIGITAL HEADQUARTERS
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
